@@ -32,8 +32,8 @@ enabled or disabled as you like.
 ## Install
 
 ```bash
-git clone <your-repo-url> inputactions-overview-gestures
-cd inputactions-overview-gestures
+git clone https://github.com/SuDefRequests/kwin-overview-swipe.git kwin-slide
+cd kwin-slide
 ./install.sh
 ```
 
@@ -71,27 +71,11 @@ inputactions config issues   # must print nothing
 - **Instant activation** — Enter is sent directly on `on: end`. No sleep/double-press workaround
   is needed once hover cannot reset the selection.
 
-## Known upstream KWin bug (harmless)
-
-With exactly **one** virtual desktop, KDE's Overview QML pretends there are two:
-
-```qml
-property int desktops: Math.max(bar.desktopCount, 2)
-```
-
-so pressing Right at the right edge indexes a non-existent desktop heap and logs:
-
-```
-qrc:/qt/qml/org/kde/kwin/overview/Main.qml:180: TypeError: Cannot read property 'desktop' of null
-```
-
-This is a KWin bug (still present in 6.8.80/master), not a problem with this config. The arrow
-key is simply ignored at that edge. Fixing it would require patching KWin's QML, which this repo
-deliberately does not do.
 
 ## Uninstall
 
 ```bash
+ls ~/.config/inputactions/*.bak.*   # find your backup's timestamp
 cp ~/.config/inputactions/config.yaml.bak.<timestamp> ~/.config/inputactions/config.yaml
 inputactions config reload
 ```
