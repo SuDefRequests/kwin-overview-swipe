@@ -1,0 +1,218 @@
+# 4-finger touchpad navigation for KDE Plasma's Overview.
+#
+# Requires the InputActions KWin plugin (kwin_gestures) with the global
+# variables plasma_overview_active and the standard InputActions keyboard /
+# mouse input actions.
+#
+# block_events: true overrides KWin's hard-coded 4-finger desktop-swipe
+# registrations (src/virtualdesktops.cpp) so these gestures never switch
+# desktops behind the Overview's back.
+
+touchpad:
+  gestures:
+    # ------------------------------------------------------------------
+    # Outside Overview
+    # ------------------------------------------------------------------
+
+    # 4-finger swipe up opens Overview and leaves it open.
+    - type: swipe
+      fingers: 4
+      direction: up
+      conditions: '!$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: end
+          plasma_shortcut: kwin,Overview
+        # KDE clears the Overview's keyboard selection whenever the pointer
+        # moves across a window thumbnail (HoverHandler -> resetSelected()).
+        # Parking the pointer off the grid while Overview is open keeps the
+        # blue selection box authoritative.
+        - on: end
+          input:
+            - mouse:
+                - 'MOVE_TO 0,0'
+
+    # Swallow horizontal 4-finger swipes outside Overview so KWin's
+    # built-in desktop switching never fires.
+    - type: swipe
+      fingers: 4
+      direction: left
+      conditions: '!$plasma_overview_active'
+      block_events: true
+    - type: swipe
+      fingers: 4
+      direction: right
+      conditions: '!$plasma_overview_active'
+      block_events: true
+
+    # ------------------------------------------------------------------
+    # Inside Overview: navigate, then lift to activate
+    # ------------------------------------------------------------------
+
+    # Horizontal swipes glide the blue selection box continuously.
+    - type: swipe
+      fingers: 4
+      direction: left
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          input:
+            - keyboard:
+                - left
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    - type: swipe
+      fingers: 4
+      direction: right
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          input:
+            - keyboard:
+                - right
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    # Vertical swipes move exactly one row. Without the limit a long swipe
+    # keeps pressing Down/Up and KDE falls through to "switch desktop view".
+    - type: swipe
+      fingers: 4
+      direction: up
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          limit: 1
+          input:
+            - keyboard:
+                - up
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    - type: swipe
+      fingers: 4
+      direction: down
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          limit: 1
+          input:
+            - keyboard:
+                - down
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    # Diagonal swipes jump straight to the other row in one gesture, so a
+    # single lift still activates the highlighted window.
+    - type: swipe
+      fingers: 4
+      direction: right_down
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          limit: 1
+          input:
+            - keyboard:
+                - right
+                - down
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    - type: swipe
+      fingers: 4
+      direction: left_down
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          limit: 1
+          input:
+            - keyboard:
+                - left
+                - down
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    - type: swipe
+      fingers: 4
+      direction: right_up
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          limit: 1
+          input:
+            - keyboard:
+                - right
+                - up
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    - type: swipe
+      fingers: 4
+      direction: left_up
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: update
+          interval: 75
+          limit: 1
+          input:
+            - keyboard:
+                - left
+                - up
+        - on: end
+          input:
+            - keyboard:
+                - enter
+
+    # ------------------------------------------------------------------
+    # Dismiss Overview without activating a window
+    # ------------------------------------------------------------------
+
+    - type: tap
+      fingers: 4
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: end
+          input:
+            - keyboard:
+                - esc
+
+    - type: pinch
+      fingers: 4
+      direction: in
+      conditions: '$plasma_overview_active'
+      block_events: true
+      actions:
+        - on: end
+          input:
+            - keyboard:
+                - esc
