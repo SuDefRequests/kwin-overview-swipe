@@ -25,12 +25,14 @@ touchpad:
           plasma_shortcut: kwin,Overview
         # KDE clears the Overview's keyboard selection whenever the pointer
         # moves across a window thumbnail (HoverHandler -> resetSelected()).
-        # Parking the pointer off the grid while Overview is open keeps the
-        # blue selection box authoritative.
+        # Park the pointer at the top-left, off the grid, so the blue
+        # selection box stays authoritative. MOVE_BY (relative motion) is
+        # used because KWin ignores MOVE_TO (absolute) from the virtual
+        # mouse; the huge negative delta clamps to (0,0).
         - on: end
           input:
             - mouse:
-                - 'MOVE_TO 0,0'
+                - 'MOVE_BY -10000,-10000'
 
     # Swallow horizontal 4-finger swipes outside Overview so KWin's
     # built-in desktop switching never fires.

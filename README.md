@@ -62,9 +62,12 @@ inputactions config issues   # must print nothing
   at the last row fall through to KDE's "activate adjacent desktop view" code.
 - **Pointer parking** — KDE's `WindowHeapDelegate.HoverHandler` calls `resetSelected()` whenever
   hover changes, which can clear the keyboard selection even though the blue box is visible.
-  On Overview open the pointer is moved to `(0,0)` (the desktop bar, off the thumbnails) so the
-  selection stays authoritative. This is what fixed the intermittent "rectangle on the window but
-  lifting doesn't open it" behaviour.
+  On Overview open the pointer is moved to the top-left corner (off the thumbnails) using
+  `MOVE_BY -10000,-10000`. Relative mouse motion is required here: KWin silently ignores the
+  absolute `MOVE_TO` action from InputActions' virtual mouse, so `MOVE_TO 0,0` looked fine in the
+  config but never actually moved the cursor. This is what fixed the intermittent "rectangle on the
+  window but lifting opens a different window" behaviour — the cursor now sits still, outside the
+  grid, so hover cannot clear the selection.
 - **Instant activation** — Enter is sent directly on `on: end`. No sleep/double-press workaround
   is needed once hover cannot reset the selection.
 
