@@ -72,6 +72,15 @@ inputactions config issues   # must print nothing
   is needed once hover cannot reset the selection.
 
 
+## Upstream KWin fix
+
+The harmless `Main.qml:180: TypeError: Cannot read property 'desktop' of null` (single virtual
+desktop, phantom second desktop slot) was fixed in KWin itself by
+[commit 4a4eb466](https://invent.kde.org/plasma/kwin/-/commit/4a4eb466426249c1a71894e50b285864b0ce8a7e)
+— *"plugins/overview: Guard against null desktop heap in selectNext"*, authored by Suraj Prajapati,
+committed 2026-12-06. The log spam stops once your KWin build includes that commit. No action is
+needed in this config.
+
 ## Uninstall
 
 ```bash
